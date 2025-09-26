@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE struts-config PUBLIC
+    "-//Apache Software Foundation//DTD Struts Configuration 1.3//EN"
+    "http://struts.apache.org/dtds/struts-config_1_3.dtd">
+
+<struts-config>
+    <form-beans>
+        <form-bean name="employeeForm" 
+                   type="com.employee.form.EmployeeForm"/>
+    </form-beans>
+
+    <action-mappings>
+        <action path="/employeeList"
+                type="com.employee.action.EmployeeListAction">
+            <forward name="success" path="/jsp/employeeList.jsp"/>
+            <forward name="error" path="/jsp/error.jsp"/>
+        </action>
+
+        <action path="/employee"
+                type="com.employee.action.EmployeeAction"
+                name="employeeForm"
+                scope="request"
+                validate="false">
+            <forward name="success" path="/employeeList.do" redirect="true"/>
+            <forward name="edit" path="/jsp/editEmployee.jsp"/>
+            <forward name="list" path="/employeeList.do" redirect="true"/>
+            <forward name="error" path="/jsp/error.jsp"/>
+        </action>
+
+        <action path="/addEmployee"
+                type="com.employee.action.EmployeeAction"
+                name="employeeForm"
+                scope="request"
+                validate="true"
+                parameter="action"
+                input="/jsp/addEmployee.jsp">
+            <forward name="success" path="/employeeList.do" redirect="true"/>
+            <forward name="error" path="/jsp/error.jsp"/>
+        </action>
+    </action-mappings>
+
+    <message-resources parameter="ApplicationResources"/>
+</struts-config>
